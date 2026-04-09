@@ -21,17 +21,26 @@ const Type = "weixin"
 // https://pay.weixin.qq.com/doc/v3/merchant/4013070756
 
 type Config struct {
-	Mchid  string `validate:"required"`                   // The merchant id
-	Appid  string `validate:"required"`                   // The weixin appid
-	Apikey string `validate:"required" json:",omitempty"` // The APIv3 key of the merchant
-	Prikey string `validate:"required" json:",omitempty"` // The PEM private key of the merchant certificate
-	Certsn string `validate:"required" json:",omitempty"` // The serial number of the merchant certificate
+	Mchid string `validate:"required"` // The merchant id
+	Appid string `validate:"required"` // The weixin appid
+
+	MerchantApikey string `validate:"required" json:",omitempty"` // The APIv3 key of the merchant
+	MerchantPrikey string `validate:"required" json:",omitempty"` // The PEM private key of the merchant certificate
+	MerchantCertsn string `validate:"required" json:",omitempty"` // The serial number of the merchant certificate
 
 	// New: Optional
-	PubKeyId string `json:",omitempty"` // The ID of the PEM public key of weixin
-	PubKey   string `json:",omitempty"` // The PEM public key of weixin
+	WeixinPubKeyId string `json:",omitempty"` // The ID of the PEM public key of weixin
+	WeixinPubKey   string `json:",omitempty"` // The PEM public key of weixin
 
 	H5Type string `json:",omitempty"` // Wap, iOS, Android
+
+	////// Deprecated //////
+	Apikey string `json:",omitempty"` // Use MerchantApikey instead
+	Prikey string `json:",omitempty"` // Use MerchantPrikey instead
+	Certsn string `json:",omitempty"` // Use MerchantCertsn instead
+
+	PubKey   string `json:",omitempty"` // Use WeixinPubKey instead
+	PubKeyId string `json:",omitempty"` // Use WeixinPubKeyId instead
 }
 
 func (c *Config) Init() error {
@@ -45,11 +54,24 @@ func (c *Config) init() (err error) {
 	default:
 		return fmt.Errorf("invalid H5Type: %s", c.H5Type)
 	}
+
+	trySetEmptyField(&c.MerchantApikey, c.Apikey)
+	trySetEmptyField(&c.MerchantPrikey, c.Prikey)
+	trySetEmptyField(&c.MerchantCertsn, c.Certsn)
+	trySetEmptyField(&c.WeixinPubKeyId, c.PubKeyId)
+	trySetEmptyField(&c.WeixinPubKey, c.PubKey)
+
 	return
 }
 
 func (c *Config) Desensitize() {
 	*c = Config{Mchid: c.Mchid, Appid: c.Appid, H5Type: c.H5Type}
+}
+
+func trySetEmptyField(dst *string, src string) {
+	if src != "" && *dst == "" {
+		*dst = src
+	}
 }
 
 /// ------------------------------------------------------------------------ ///
