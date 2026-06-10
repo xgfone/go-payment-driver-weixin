@@ -147,8 +147,9 @@ func (d *_Driver) ParseCallbackRequest(ctx context.Context, req driver.CallbackR
 	cbinfo.Type = req.Type
 	switch req.Type {
 	case driver.CallbackTypeRefund:
+		var _req *notify.Request
 		var _resp refunddomestic.Refund
-		_req, err := d.handler.ParseNotifyRequest(ctx, req.Request, &_resp)
+		_req, err = d.handler.ParseNotifyRequest(ctx, req.Request, &_resp)
 		if err == nil {
 			info := d.parseRefundRequest(&_resp)
 			info.RefundReason = _req.Summary
