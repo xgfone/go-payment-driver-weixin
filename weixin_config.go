@@ -14,7 +14,10 @@
 
 package weixin
 
-import "fmt"
+import (
+	"errors"
+	"fmt"
+)
 
 const Type = "weixin"
 
@@ -24,14 +27,15 @@ type Config struct {
 	Mchid string `validate:"required"` // The merchant id
 	Appid string `validate:"required"` // The weixin appid
 
-	MerchantApikey string `validate:"required" json:",omitempty"` // The APIv3 key of the merchant
-	MerchantPrikey string `validate:"required" json:",omitempty"` // The PEM private key of the merchant certificate
-	MerchantCertsn string `validate:"required" json:",omitempty"` // The serial number of the merchant certificate
+	MerchantApikey string `json:",omitempty"` // The APIv3 key of the merchant
+	MerchantPrikey string `json:",omitempty"` // The PEM private key of the merchant certificate
+	MerchantCertsn string `json:",omitempty"` // The serial number of the merchant certificate
 
 	// New: Optional
 	WeixinPubKeyId string `json:",omitempty"` // The ID of the PEM public key of weixin
 	WeixinPubKey   string `json:",omitempty"` // The PEM public key of weixin
 
+	/// For Weixin H5
 	H5Type string `json:",omitempty"` // Wap, iOS, Android
 
 	////// Deprecated //////
@@ -60,6 +64,16 @@ func (c *Config) init() (err error) {
 	trySetEmptyField(&c.MerchantCertsn, c.Certsn)
 	trySetEmptyField(&c.WeixinPubKeyId, c.PubKeyId)
 	trySetEmptyField(&c.WeixinPubKey, c.PubKey)
+
+	if c.MerchantApikey == "" {
+		return errors.New("missing MerchantApikey")
+	}
+	if c.MerchantPrikey == "" {
+		return errors.New("missing MerchantPrikey")
+	}
+	if c.MerchantCertsn == "" {
+		return errors.New("missing MerchantCertsn")
+	}
 
 	return
 }

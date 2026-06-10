@@ -49,7 +49,7 @@ import (
 	"github.com/xgfone/go-toolkit/unsafex"
 )
 
-var defaultCurrency = "CNY"
+const defaultCurrency = "CNY"
 
 func registerBuilder(scene string, newf builder.DriverNewer[Config]) {
 	var linktype driver.LinkType
@@ -67,8 +67,8 @@ func newDriver(c Config, b builder.Builder) (d _Driver, err error) {
 		return
 	}
 
-	c.Prikey = strings.ReplaceAll(c.Prikey, `\n`, "\n")
-	prikey, err := utils.LoadPrivateKey(c.Prikey)
+	c.MerchantPrikey = strings.ReplaceAll(c.MerchantPrikey, `\n`, "\n")
+	prikey, err := utils.LoadPrivateKey(c.MerchantPrikey)
 	if err != nil {
 		err = fmt.Errorf("fail to load the private key of the weixin merchant: %w", err)
 		return
@@ -76,18 +76,18 @@ func newDriver(c Config, b builder.Builder) (d _Driver, err error) {
 
 	var verifier auth.Verifier
 	opts := make([]core.ClientOption, 0, 1)
-	if c.PubKeyId != "" {
-		c.PubKey = strings.ReplaceAll(c.PubKey, `\n`, "\n")
-		pubkey, _err := utils.LoadPublicKey(c.PubKey)
+	if c.WeixinPubKeyId != "" {
+		c.WeixinPubKey = strings.ReplaceAll(c.WeixinPubKey, `\n`, "\n")
+		pubkey, _err := utils.LoadPublicKey(c.WeixinPubKey)
 		if _err != nil {
 			err = fmt.Errorf("fail to load the public key of the weixin merchant: %w", err)
 			return
 		}
 
-		opts = append(opts, option.WithWechatPayPublicKeyAuthCipher(c.Mchid, c.Certsn, prikey, c.PubKeyId, pubkey))
-		verifier = verifiers.NewSHA256WithRSAPubkeyVerifier(c.PubKeyId, *pubkey)
+		opts = append(opts, option.WithWechatPayPublicKeyAuthCipher(c.Mchid, c.MerchantCertsn, prikey, c.WeixinPubKeyId, pubkey))
+		verifier = verifiers.NewSHA256WithRSAPubkeyVerifier(c.WeixinPubKeyId, *pubkey)
 	} else {
-		opts = append(opts, option.WithWechatPayAutoAuthCipher(c.Mchid, c.Certsn, prikey, c.Apikey))
+		opts = append(opts, option.WithWechatPayAutoAuthCipher(c.Mchid, c.MerchantCertsn, prikey, c.MerchantApikey))
 		verifier = verifiers.NewSHA256WithRSAVerifier(downloader.MgrInstance().GetCertificateVisitor(c.Mchid))
 	}
 
@@ -97,7 +97,7 @@ func newDriver(c Config, b builder.Builder) (d _Driver, err error) {
 		return
 	}
 
-	handler, err := notify.NewRSANotifyHandler(c.Apikey, verifier)
+	handler, err := notify.NewRSANotifyHandler(c.MerchantApikey, verifier)
 	if err != nil {
 		err = fmt.Errorf("fail to init the callback notify handler: %w", err)
 		return
@@ -368,7 +368,7 @@ type Signature struct {
 }
 
 func (d *_Driver) getSign(prepayid string) (sign Signature, err error) {
-	prikeyblock, _ := pem.Decode(unsafex.Bytes(d.config.Prikey))
+	prikeyblock, _ := pem.Decode(unsafex.Bytes(d.config.MerchantPrikey))
 	if prikeyblock == nil {
 		err = errors.New("invalid weixin merchant private key")
 		return
