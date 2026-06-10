@@ -38,6 +38,11 @@ type Config struct {
 	/// For Weixin H5
 	H5Type string `json:",omitempty"` // Wap, iOS, Android
 
+	/// For Wechat
+	MCCode    string `json:",omitempty"` // The merchant category code is required for wechat
+	StoreName string `json:",omitempty"` // The name of the merchant store for wechat H5
+	StoreAddr string `json:",omitempty"` // The address of the merchant store for wechat H5
+
 	////// Deprecated //////
 	Apikey string `json:",omitempty"` // Use MerchantApikey instead
 	Prikey string `json:",omitempty"` // Use MerchantPrikey instead
@@ -79,7 +84,12 @@ func (c *Config) init() (err error) {
 }
 
 func (c *Config) Desensitize() {
-	*c = Config{Mchid: c.Mchid, Appid: c.Appid, H5Type: c.H5Type}
+	*c = Config{
+		Mchid:  c.Mchid,
+		Appid:  c.Appid,
+		H5Type: c.H5Type,
+		MCCode: c.MCCode,
+	}
 }
 
 func trySetEmptyField(dst *string, src string) {
