@@ -30,7 +30,6 @@ import (
 	"github.com/xgfone/go-payment-driver-weixin/wechat/services/refundglobal"
 	"github.com/xgfone/go-payment-driver/builder"
 	"github.com/xgfone/go-payment-driver/driver"
-	"github.com/xgfone/go-toolkit/jsonx"
 	"github.com/xgfone/go-toolkit/runtimex"
 )
 
@@ -103,7 +102,7 @@ func (d *_WechatDriver) QueryPayment(ctx context.Context, req driver.QueryPaymen
 	})
 
 	if result != nil && result.Response != nil {
-		defer result.Response.Body.Close()
+		defer result.Response.Body.Close() //nolint:errcheck
 	}
 
 	switch e := err.(type) {
@@ -129,10 +128,10 @@ func (d *_WechatDriver) CancelPayment(ctx context.Context, req driver.CancelPaym
 	svc := payments.TransactionsApiService{Client: d.client}
 	result, err := svc.CloseOrder(ctx, payments.CloseOrderRequest{
 		OutTradeNo: &req.PaymentId,
-		Mchid:      core.String(d.config.Mchid),
+		Mchid:      new(d.config.Mchid),
 	})
 	if result != nil && result.Response != nil {
-		result.Response.Body.Close()
+		_ = result.Response.Body.Close()
 	}
 
 	if err != nil {
@@ -168,7 +167,7 @@ func (d *_WechatDriver) RefundPayment(ctx context.Context, req driver.CreateRefu
 		},
 	})
 	if result != nil && result.Response != nil {
-		result.Response.Body.Close()
+		_ = result.Response.Body.Close()
 	}
 	if err != nil {
 		if e, ok := err.(*core.APIError); ok {
@@ -200,7 +199,7 @@ func (d *_WechatDriver) QueryRefund(ctx context.Context, req driver.QueryRefundR
 		Mchid:       &d.config.Mchid,
 	})
 	if result != nil && result.Response != nil {
-		result.Response.Body.Close()
+		_ = result.Response.Body.Close()
 	}
 
 	switch e := err.(type) {
@@ -309,7 +308,7 @@ func (d *_WechatDriver) parsePayRequest(trans *payments.Transaction) (info drive
 		}
 	}
 	if data.BankType != "" || len(data.Promotions) > 0 {
-		info.ChannelData, _ = jsonx.MarshalStringWithCap(data, 24)
+		info.ChannelData = marshalChannelData(data, 24)
 	}
 
 	return
@@ -321,7 +320,6 @@ func (d *_WechatDriver) parseRefundRequest(r *refundglobal.Refund) (info driver.
 	}
 
 	channelData := ChannelData{UserAccount: runtimex.Indirect(r.RecvAccount)}
-	channelDataStr, _ := jsonx.MarshalStringWithCap(channelData, 32)
 
 	info = driver.RefundInfo{
 		PaymentId: runtimex.Indirect(r.OutTradeNo),
@@ -329,7 +327,7 @@ func (d *_WechatDriver) parseRefundRequest(r *refundglobal.Refund) (info driver.
 
 		ChannelRefundId: r.GetRefundId(),
 		ChannelStatus:   string(runtimex.Indirect(r.RefundStatus)),
-		ChannelData:     channelDataStr,
+		ChannelData:     marshalChannelData(channelData, 32),
 
 		RefundedAt: runtimex.Indirect(r.SuccessTime),
 	}

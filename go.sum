@@ -14,10 +14,10 @@ github.com/stretchr/testify v1.8.1 h1:w7B6lhMri9wdJUVmEZPGGhZzrYTPvgJArz7wNPgYKs
 github.com/stretchr/testify v1.8.1/go.mod h1:w2LPCIKwWwSfY2zedu0+kehJoqGctiVI29o6fzry7u4=
 github.com/wechatpay-apiv3/wechatpay-go v0.2.21 h1:uIyMpzvcaHA33W/QPtHstccw+X52HO1gFdvVL9O6Lfs=
 github.com/wechatpay-apiv3/wechatpay-go v0.2.21/go.mod h1:A254AUBVB6R+EqQFo3yTgeh7HtyqRRtN2w9hQSOrd4Q=
-github.com/xgfone/go-payment-driver v0.10.2 h1:gDHgE6gucIt5rwJqs5EZ1pZ/ckb74awlQZVkMXl1q0g=
-github.com/xgfone/go-payment-driver v0.10.2/go.mod h1:h2HS6xYXkD0GLtb3P7/0qiO6WS4QZEG5nh4C2O/VlaU=
-github.com/xgfone/go-toolkit v0.26.0 h1:9N2XSpjQN3AM9TN91CAMCspkUwt+pDS/H5nsAdZ9STc=
-github.com/xgfone/go-toolkit v0.26.0/go.mod h1:5okC8n/b3Qy4ryG071PLr6ixX/RZ7kP+2IFhsFFrh6Q=
+github.com/xgfone/go-payment-driver v0.11.0 h1:lbHd09PXaHEs0ozICLXfZ08NCnyHn4k1dSh7iAm91M4=
+github.com/xgfone/go-payment-driver v0.11.0/go.mod h1:h2HS6xYXkD0GLtb3P7/0qiO6WS4QZEG5nh4C2O/VlaU=
+github.com/xgfone/go-toolkit v1.0.0-beta.4 h1:D9GZp6/4+yKIx1Emyi7sfm0fUIxbJc1BpRXScfcp8rw=
+github.com/xgfone/go-toolkit v1.0.0-beta.4/go.mod h1:E/vfWEEk8GNCVKrrnd6qlMGn+4GfAVKm6m9png6lewo=
 gopkg.in/check.v1 v0.0.0-20161208181325-20d25e280405/go.mod h1:Co6ibVJAznAaIkqp8huTwlJQCZ016jof/cbN4VW5Yz0=
 gopkg.in/yaml.v3 v3.0.0-20200313102051-9f266ea9e77c/go.mod h1:K4uyk7z7BCEPqu6E+C64Yfv1cQ7kz7rIZviUmN+EgEM=
 gopkg.in/yaml.v3 v3.0.1 h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=

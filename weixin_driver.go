@@ -24,6 +24,7 @@ import (
 	"crypto/sha256"
 	"crypto/x509"
 	"encoding/base64"
+	"encoding/json/v2"
 	"encoding/pem"
 	"errors"
 	"fmt"
@@ -43,13 +44,20 @@ import (
 	"github.com/wechatpay-apiv3/wechatpay-go/utils"
 	"github.com/xgfone/go-payment-driver/builder"
 	"github.com/xgfone/go-payment-driver/driver"
-	"github.com/xgfone/go-toolkit/jsonx"
 	"github.com/xgfone/go-toolkit/random"
 	"github.com/xgfone/go-toolkit/runtimex"
 	"github.com/xgfone/go-toolkit/unsafex"
 )
 
 const defaultCurrency = "CNY"
+
+func marshalChannelData(data ChannelData, cap int) string {
+	var buf strings.Builder
+	buf.Grow(cap)
+
+	_ = json.MarshalWrite(&buf, data)
+	return buf.String()
+}
 
 func registerBuilder(scene string, newf builder.DriverNewer[Config]) {
 	var linktype driver.LinkType
@@ -292,7 +300,7 @@ func (d *_Driver) parsePayRequest(trans *payments.Transaction) (info driver.Paym
 			}
 		}
 		if data.BankType != "" || len(data.Promotions) > 0 {
-			info.ChannelData, _ = jsonx.MarshalStringWithCap(data, 24)
+			info.ChannelData = marshalChannelData(data, 24)
 		}
 		info.ChannelPaymentId = runtimex.Indirect(trans.TransactionId)
 
@@ -320,7 +328,6 @@ func (d *_Driver) parseRefundRequest(r *refunddomestic.Refund) (info driver.Refu
 	}
 
 	channelData := ChannelData{UserAccount: runtimex.Indirect(r.UserReceivedAccount)}
-	channelDataStr, _ := jsonx.MarshalStringWithCap(channelData, 32)
 
 	info = driver.RefundInfo{
 		PaymentId: runtimex.Indirect(r.OutTradeNo),
@@ -328,7 +335,7 @@ func (d *_Driver) parseRefundRequest(r *refunddomestic.Refund) (info driver.Refu
 
 		ChannelRefundId: runtimex.Indirect(r.RefundId),
 		ChannelStatus:   string(runtimex.Indirect(r.Status)),
-		ChannelData:     channelDataStr,
+		ChannelData:     marshalChannelData(channelData, 32),
 
 		RefundedAt: runtimex.Indirect(r.SuccessTime),
 	}

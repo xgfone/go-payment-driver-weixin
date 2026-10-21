@@ -16,13 +16,13 @@ package weixin
 
 import (
 	"context"
+	"encoding/json/v2"
 	"strings"
 
 	"github.com/wechatpay-apiv3/wechatpay-go/core"
 	"github.com/wechatpay-apiv3/wechatpay-go/services/payments/app"
 	"github.com/xgfone/go-payment-driver/builder"
 	"github.com/xgfone/go-payment-driver/driver"
-	"github.com/xgfone/go-toolkit/jsonx"
 )
 
 // https://pay.wechatpay.cn/doc/v3/merchant/4013070158  Introduction
@@ -88,7 +88,9 @@ func (d *AppDriver) CreatePayment(ctx context.Context, req driver.CreatePaymentR
 	}
 
 	const _package = "Sign=WXPay"
-	paylink, err := jsonx.MarshalStringWithCap(LinkInfo{
+	var buf strings.Builder
+	buf.Grow(640)
+	err = json.MarshalWrite(&buf, LinkInfo{
 		Appid: d.config.Appid,
 		Mchid: d.config.Mchid,
 
@@ -98,12 +100,12 @@ func (d *AppDriver) CreatePayment(ctx context.Context, req driver.CreatePaymentR
 		UnixTime: sign.UnixTime,
 		Nonce:    sign.Nonce,
 		Sign:     sign.PaySign,
-	}, 640)
+	})
 	if err != nil {
 		return
 	}
 
-	info.PayLink = paylink
+	info.PayLink = buf.String()
 	return
 }
 
