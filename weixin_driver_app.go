@@ -62,7 +62,7 @@ func (d *AppDriver) CreatePayment(ctx context.Context, req driver.CreatePaymentR
 		SettleInfo: &app.SettleInfo{ProfitSharing: &req.Share},
 	})
 	if result != nil && result.Response != nil {
-		defer result.Response.Body.Close()
+		defer result.Response.Body.Close() //nolint:errcheck
 	}
 
 	if err != nil || resp == nil {
@@ -117,7 +117,7 @@ func (d *AppDriver) QueryPayment(ctx context.Context, req driver.QueryPaymentReq
 	})
 
 	if result != nil && result.Response != nil {
-		defer result.Response.Body.Close()
+		defer result.Response.Body.Close() //nolint:errcheck
 	}
 
 	switch e := err.(type) {
@@ -145,7 +145,7 @@ func (d *AppDriver) CancelPayment(ctx context.Context, req driver.CancelPaymentR
 		Mchid:      core.String(d.config.Mchid),
 	})
 	if result != nil && result.Response != nil {
-		result.Response.Body.Close()
+		_ = result.Response.Body.Close()
 	}
 
 	if err != nil {

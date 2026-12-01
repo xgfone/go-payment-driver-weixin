@@ -63,7 +63,7 @@ func (d *WechatNativeDriver) CreatePayment(ctx context.Context, req driver.Creat
 		},
 	})
 	if result != nil && result.Response != nil {
-		defer result.Response.Body.Close()
+		defer result.Response.Body.Close() //nolint:errcheck
 	}
 
 	if resp != nil {

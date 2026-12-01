@@ -75,7 +75,7 @@ func (d *WechatH5Driver) CreatePayment(ctx context.Context, req driver.CreatePay
 		},
 	})
 	if result != nil && result.Response != nil {
-		defer result.Response.Body.Close()
+		defer result.Response.Body.Close() //nolint:errcheck
 	}
 
 	if resp != nil {

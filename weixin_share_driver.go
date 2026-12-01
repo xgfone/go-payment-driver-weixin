@@ -65,7 +65,7 @@ func (d *_Driver) ApplyShare(ctx context.Context, req share.ApplyShareRequest) (
 	})
 
 	if result != nil && result.Response != nil {
-		result.Response.Body.Close()
+		_ = result.Response.Body.Close()
 	}
 
 	if err != nil {
@@ -92,7 +92,7 @@ func (d *_Driver) QueryShare(ctx context.Context, req share.QueryShareRequest) (
 		TransactionId: &req.ChannelPaymentId,
 	})
 	if result != nil && result.Response != nil {
-		result.Response.Body.Close()
+		_ = result.Response.Body.Close()
 	}
 
 	if err != nil {
@@ -130,7 +130,7 @@ func (d *_Driver) ReturnShare(ctx context.Context, req share.ReturnShareRequest)
 		ReturnMchid: &req.ReturnAccount,
 	})
 	if result != nil && result.Response != nil {
-		result.Response.Body.Close()
+		_ = result.Response.Body.Close()
 	}
 
 	if err != nil {
@@ -151,7 +151,7 @@ func (d *_Driver) QueryReturn(ctx context.Context, req share.QueryReturnRequest)
 		OutReturnNo: &req.ReturnId,
 	})
 	if result != nil && result.Response != nil {
-		result.Response.Body.Close()
+		_ = result.Response.Body.Close()
 	}
 
 	if err != nil {
@@ -187,7 +187,7 @@ func (d *_Driver) DeleteShareReceiver(ctx context.Context, r share.Receiver) (er
 	})
 
 	if result != nil && result.Response != nil {
-		result.Response.Body.Close()
+		_ = result.Response.Body.Close()
 	}
 
 	if err != nil {
@@ -224,7 +224,7 @@ func (d *_Driver) AddShareReceiver(ctx context.Context, r share.Receiver) (err e
 	})
 
 	if result != nil && result.Response != nil {
-		result.Response.Body.Close()
+		_ = result.Response.Body.Close()
 	}
 
 	if err != nil {

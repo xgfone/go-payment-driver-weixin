@@ -196,7 +196,7 @@ func (d *_Driver) RefundPayment(ctx context.Context, req driver.CreateRefundRequ
 		},
 	})
 	if result != nil && result.Response != nil {
-		result.Response.Body.Close()
+		_ = result.Response.Body.Close()
 	}
 	if err != nil {
 		if e, ok := err.(*core.APIError); ok {
@@ -227,7 +227,7 @@ func (d *_Driver) QueryRefund(ctx context.Context, query driver.QueryRefundReque
 		OutRefundNo: &query.RefundId,
 	})
 	if result != nil && result.Response != nil {
-		result.Response.Body.Close()
+		_ = result.Response.Body.Close()
 	}
 
 	switch e := err.(type) {

@@ -81,7 +81,7 @@ func (d *H5Driver) CreatePayment(ctx context.Context, req driver.CreatePaymentRe
 		},
 	})
 	if result != nil && result.Response != nil {
-		defer result.Response.Body.Close()
+		defer result.Response.Body.Close() //nolint:errcheck
 	}
 
 	if resp != nil {
@@ -98,7 +98,7 @@ func (d *H5Driver) QueryPayment(ctx context.Context, req driver.QueryPaymentRequ
 	})
 
 	if result != nil && result.Response != nil {
-		defer result.Response.Body.Close()
+		defer result.Response.Body.Close() //nolint:errcheck
 	}
 
 	switch e := err.(type) {
@@ -126,7 +126,7 @@ func (d *H5Driver) CancelPayment(ctx context.Context, req driver.CancelPaymentRe
 		Mchid:      core.String(d.config.Mchid),
 	})
 	if result != nil && result.Response != nil {
-		result.Response.Body.Close()
+		_ = result.Response.Body.Close()
 	}
 
 	if err != nil {

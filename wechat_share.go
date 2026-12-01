@@ -42,7 +42,7 @@ func (d *_WechatDriver) sharemark(ctx context.Context, preq driver.CreatePayment
 	requestPath := consts.WechatPayGlobalAPIServer + "/v3/global/profit-sharing/transactions/mark"
 	result, err := d.client.Request(ctx, http.MethodPost, requestPath, http.Header{}, nil, req, "application/json")
 	if result != nil && result.Response != nil {
-		defer result.Response.Body.Close()
+		defer result.Response.Body.Close() //nolint:errcheck
 	}
 	return
 }

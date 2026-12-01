@@ -68,7 +68,7 @@ func (d *JsapiDriver) CreatePayment(ctx context.Context, req driver.CreatePaymen
 		SettleInfo: &jsapi.SettleInfo{ProfitSharing: &req.Share},
 	})
 	if result != nil && result.Response != nil {
-		defer result.Response.Body.Close()
+		defer result.Response.Body.Close() //nolint:errcheck
 	}
 
 	if err != nil || resp == nil {
@@ -113,7 +113,7 @@ func (d *JsapiDriver) QueryPayment(ctx context.Context, req driver.QueryPaymentR
 	})
 
 	if result != nil && result.Response != nil {
-		defer result.Response.Body.Close()
+		defer result.Response.Body.Close() //nolint:errcheck
 	}
 
 	switch e := err.(type) {
@@ -141,7 +141,7 @@ func (d *JsapiDriver) CancelPayment(ctx context.Context, req driver.CancelPaymen
 		Mchid:      core.String(d.config.Mchid),
 	})
 	if result != nil && result.Response != nil {
-		result.Response.Body.Close()
+		_ = result.Response.Body.Close()
 	}
 
 	if err != nil {

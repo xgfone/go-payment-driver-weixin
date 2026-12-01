@@ -61,7 +61,7 @@ func (d *NativeDriver) CreatePayment(ctx context.Context, req driver.CreatePayme
 		SettleInfo: &native.SettleInfo{ProfitSharing: &req.Share},
 	})
 	if result != nil && result.Response != nil {
-		defer result.Response.Body.Close()
+		defer result.Response.Body.Close() //nolint:errcheck
 	}
 
 	if resp != nil {
@@ -78,7 +78,7 @@ func (d *NativeDriver) QueryPayment(ctx context.Context, req driver.QueryPayment
 	})
 
 	if result != nil && result.Response != nil {
-		defer result.Response.Body.Close()
+		defer result.Response.Body.Close() //nolint:errcheck
 	}
 
 	switch e := err.(type) {
@@ -106,7 +106,7 @@ func (d *NativeDriver) CancelPayment(ctx context.Context, req driver.CancelPayme
 		Mchid:      core.String(d.config.Mchid),
 	})
 	if result != nil && result.Response != nil {
-		result.Response.Body.Close()
+		_ = result.Response.Body.Close()
 	}
 
 	if err != nil {
