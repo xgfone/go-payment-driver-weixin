@@ -339,6 +339,10 @@ func (d *_Driver) parseRefundRequest(r *refunddomestic.Refund) (info driver.Refu
 
 		RefundedAt: runtimex.Indirect(r.SuccessTime),
 	}
+	if r.Amount != nil {
+		info.RefundAmount = runtimex.Indirect(r.Amount.Refund)
+		info.RefundCurrency = runtimex.Indirect(r.Amount.Currency)
+	}
 
 	// SUCCESS: 退款成功
 	// CLOSED: 退款关闭

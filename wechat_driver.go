@@ -331,6 +331,10 @@ func (d *_WechatDriver) parseRefundRequest(r *refundglobal.Refund) (info driver.
 
 		RefundedAt: runtimex.Indirect(r.SuccessTime),
 	}
+	if r.Amount != nil {
+		info.RefundAmount = runtimex.Indirect(r.Amount.Refund)
+		info.RefundCurrency = runtimex.Indirect(r.Amount.Currency)
+	}
 
 	// SUCCESS: 退款成功
 	// CLOSED: 退款关闭
